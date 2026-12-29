@@ -272,3 +272,11 @@ func TestConcurrentReaders(t *testing.T) {
 	close(stop)
 	wg.Wait()
 }
+
+func TestReverseRangeBelowMinimum(t *testing.T) {
+	set := New[string, int64, string]()
+	set.AddOrUpdate("first", 100, "value")
+	checkOrder(t, set.GetRangeByScore(80, 0, nil), []string{})
+	checkOrder(t, set.GetRangeByScore(100, 0, &GetRangeByScoreOptions{ExcludeStart: true}), []string{})
+	checkOrder(t, set.GetRangeByScore(100, 0, nil), []string{"first"})
+}

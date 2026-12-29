@@ -332,7 +332,7 @@ func (this *SortedSet[K, SCORE, V]) GetRangeByScore(start SCORE, end SCORE, opti
 			}
 		}
 
-		for x != nil && limit > 0 {
+		for x != nil && x != this.header && limit > 0 {
 			if excludeStart {
 				if x.score <= start {
 					break
